@@ -24,6 +24,11 @@ struct PIDController {
   /// Differential gain K_d.
   float kd_ = 0;
 
+  float kt_ = 0;
+
+  float lim_high_ = 0.0;
+  float lim_low_ = 0.0;
+
   // smooth the derivative value using a weighted average over X samples
   int derivative_samples_ = 8;
 
@@ -49,6 +54,7 @@ struct PIDController {
 
   void calculate_proportional_term_();
   void calculate_integral_term_();
+  void calculate_anti_windup_();
   void calculate_derivative_term_(float setpoint);
   float weighted_average_(std::deque<float> &list, float new_value, int samples);
   float calculate_relative_time_();

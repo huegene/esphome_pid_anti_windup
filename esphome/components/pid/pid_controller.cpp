@@ -3,6 +3,18 @@
 namespace esphome {
 namespace pid {
 
+float output_error(float value, float lower, float higher) {
+  if ((higher - lower) <= 0.0)
+    return 0.0;
+  if ((value > higher)) {
+    return higher - value;
+  } else if ((value < lower)) {
+    return (lower - value);
+  } else {
+    return 0.0;
+  }
+}
+
 float PIDController::update(float setpoint, float process_value) {
   // e(t) ... error at timestamp t
   // r(t) ... setpoint
@@ -17,6 +29,7 @@ float PIDController::update(float setpoint, float process_value) {
   calculate_proportional_term_();
   calculate_integral_term_();
   calculate_derivative_term_(setpoint);
+  calculate_anti_windup_();
 
   // u(t) := p(t) + i(t) + d(t)
   float output = proportional_term_ + integral_term_ + derivative_term_;
@@ -69,6 +82,14 @@ void PIDController::calculate_integral_term_() {
   integral_term_ = accumulated_integral_;
 }
 
+void PIDController::calculate_anti_windup_() {
+  // calculate desired output
+  float temp_output = proportional_term_ + integral_term_ + derivative_term_;
+  // calculate output error because of output saturation
+  float saturation_error = output_error(temp_output, lim_low_, lim_high_);
+  // do the anti windup
+  accumulated_integral_ += kt_ * saturation_error * dt_;
+}
 void PIDController::calculate_derivative_term_(float setpoint) {
   // derivative_term_
   // d(t) := K_d * de(t)/dt

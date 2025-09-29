@@ -25,6 +25,9 @@ class PIDClimate : public climate::Climate, public Component {
   void set_kp(float kp) { controller_.kp_ = kp; }
   void set_ki(float ki) { controller_.ki_ = ki; }
   void set_kd(float kd) { controller_.kd_ = kd; }
+  void set_kt(float kt) { controller_.kt_ = kt; }
+  void set_lim_high(float lim_high) { controller_.lim_high_ = lim_high; }
+  void set_lim_low(float lim_low) { controller_.lim_low_ = lim_low; }
   void set_min_integral(float min_integral) { controller_.min_integral_ = min_integral; }
   void set_max_integral(float max_integral) { controller_.max_integral_ = max_integral; }
   void set_output_samples(int in) { controller_.output_samples_ = in; }
@@ -44,6 +47,7 @@ class PIDClimate : public climate::Climate, public Component {
   float get_kp() { return controller_.kp_; }
   float get_ki() { return controller_.ki_; }
   float get_kd() { return controller_.kd_; }
+  float get_kt() { return controller_.kt_; }
   float get_min_integral() { return controller_.min_integral_; }
   float get_max_integral() { return controller_.max_integral_; }
   float get_proportional_term() const { return controller_.proportional_term_; }

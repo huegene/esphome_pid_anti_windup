@@ -20,6 +20,9 @@ CONF_KP = "kp"
 CONF_KI = "ki"
 CONF_STARTING_INTEGRAL_TERM = "starting_integral_term"
 CONF_KD = "kd"
+CONF_KT = "kt"
+CONF_LIM_HIGH = "lim_high"
+CONF_LIM_LOW = "lim_low"
 CONF_CONTROL_PARAMETERS = "control_parameters"
 CONF_COOL_OUTPUT = "cool_output"
 CONF_HEAT_OUTPUT = "heat_output"
@@ -65,6 +68,9 @@ CONFIG_SCHEMA = cv.All(
                     cv.Required(CONF_KP): cv.float_,
                     cv.Optional(CONF_KI, default=0.0): cv.float_,
                     cv.Optional(CONF_KD, default=0.0): cv.float_,
+                    cv.Optional(CONF_KT, default=0.0): cv.float_,
+                    cv.Optional(CONF_LIM_HIGH, default=1.0): cv.float_,
+                    cv.Optional(CONF_LIM_LOW, default=0.0): cv.float_,
                     cv.Optional(CONF_STARTING_INTEGRAL_TERM, default=0.0): cv.float_,
                     cv.Optional(CONF_MIN_INTEGRAL, default=-1): cv.float_,
                     cv.Optional(CONF_MAX_INTEGRAL, default=1): cv.float_,
@@ -99,6 +105,9 @@ async def to_code(config):
     cg.add(var.set_kp(params[CONF_KP]))
     cg.add(var.set_ki(params[CONF_KI]))
     cg.add(var.set_kd(params[CONF_KD]))
+    cg.add(var.set_kt(params[CONF_KT]))
+    cg.add(var.set_lim_high(params[CONF_LIM_HIGH]))
+    cg.add(var.set_lim_low(params[CONF_LIM_LOW]))
     cg.add(var.set_starting_integral_term(params[CONF_STARTING_INTEGRAL_TERM]))
     cg.add(var.set_derivative_samples(params[CONF_DERIVATIVE_AVERAGING_SAMPLES]))
 
